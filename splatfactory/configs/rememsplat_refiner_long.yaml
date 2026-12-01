@@ -1,0 +1,9 @@
+# rememsplat_refiner for very long sequences (1000+ input views): the refiner sees at most 96 earlier error views,
+# which bounds its memory (used when rememsplat_refiner runs out of memory on an 80 GB GPU).
+defaults:
+  - rememsplat_refiner
+  - _self_
+
+model:
+  joint_refiner:
+    eval_history_views: 96

@@ -1,0 +1,46 @@
+name: c3g_composed
+dataset_name: c3g_composed
+seed: 0
+re10k_root: ${oc.env:RE10K_ROOT,data/re10k}            # unused with re10k_weight 0
+dl3dv_root: ${oc.env:DL3DV_ROOT,data/dl3dv}            # <group>/<scene>/images_8, colmap (see TRAINING.md)
+re10k_weight: 0.5
+dl3dv_weight: 0.5
+# Validation is deterministic and DL3DV-heavy. With the current 10-scene eval
+# cap this yields 7 DL3DV scenes and 3 Re10K scenes.
+val_source_pattern: [dl3dv, dl3dv, re10k]
+val_batch_size: 1
+batch_size: 8
+num_workers: 0
+prefetch_factor: 2
+image_num_range: [6, 18]
+aspect_ratio_range: [1.0, 1.0]
+num_target_views: 4
+random_reference_view: true
+use_relative_poses: true
+normalize_baseline: false
+online_depth:
+  enabled: true
+  model: depth-anything/DA3NESTED-GIANT-LARGE
+  device: cuda
+  max_views: 6
+  process_res: 504
+near: 0.1
+far: 100.0
+max_pose_jump_ratio: 10.0
+preprocessing:
+  resize: 252
+  edge_divisible_by: 14
+re10k_view_sampler:
+  name: bounded
+  warm_up_steps: 0
+  min_distance_between_context_views: 35
+  initial_min_distance_between_context_views: 35
+  gap_multiplier: 45
+  max_distance_between_consecutive_views: 90
+dl3dv_view_sampler:
+  name: bounded
+  warm_up_steps: 0
+  min_distance_between_context_views: 12
+  initial_min_distance_between_context_views: 12
+  gap_multiplier: 25
+  max_distance_between_consecutive_views: 50

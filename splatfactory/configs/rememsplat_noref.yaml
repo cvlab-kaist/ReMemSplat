@@ -1,0 +1,10 @@
+# The generator alone at inference (no refiner): previous chunks' Gaussians with opacity < 0.005 are pruned.
+# The "w/o refiner" model of the paper (scripts/eval_sequence.py --conf rememsplat_noref).
+defaults:
+  - rememsplat
+  - _self_
+
+model:
+  weights: pretrained_weight/rememsplat_generator.tar
+  streaming:
+    prune_opacity: 0.005

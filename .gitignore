@@ -1,0 +1,7 @@
+__pycache__/
+*.egg-info/
+/outputs/
+/data/
+/third_party/
+pretrained_weight/*
+!pretrained_weight/README.md

@@ -1,0 +1,27 @@
+# ReMemSplat with the streaming token refiner: the generator (rememsplat.yaml) plus ReSplat's recurrent update
+# module, applied after every chunk to the Gaussians the chunk touches (its new Gaussians and the existing ones that
+# land in its views). This is the full model of the paper (evaluation: scripts/eval_sequence.py --conf rememsplat_refiner).
+# Training with this config fine-tunes generator and refiner jointly (optional; the paper uses the released weights).
+defaults:
+  - rememsplat
+  - _self_
+
+model:
+  name: networks.zipsplat_refine_joint
+  weights: pretrained_weight/rememsplat_generator.tar   # generator weights (the evaluation overrides with --checkpoint)
+  joint_refiner:
+    init: pretrained_weight/rememsplat_refiner.pt        # streaming token refiner weights
+    iterations: 4            # refinement iterations per chunk
+    current_views: 24        # error views of the current chunk
+    history_views: 64        # training: earlier views whose render error the refiner sees
+    eval_history_views: 1000 # inference: earlier views (the top ones by how much they see the refined Gaussians);
+                             # lower it (rememsplat_refiner_long.yaml: 96) if a very long sequence runs out of memory
+    multiview_error: true
+    knn_context: true
+    knn_cap: 0.15
+    loss_view_batch: 12
+    generator_freeze_steps: 200  # joint training: refiner warm-up with the generator frozen
+
+train:
+  lr_scaling:
+    refiner: 0.5

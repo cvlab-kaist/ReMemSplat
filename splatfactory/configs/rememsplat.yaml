@@ -1,0 +1,97 @@
+# ReMemSplat generator: streaming ZipSplat with the 3D Gaussian spatial memory and the token memory retrieval.
+# Trained from the ZipSplat weights on DL3DV (python -m splatfactory.train <exp> --conf rememsplat).
+# The values below are the ones of the paper model; the commented ones are the ones worth tuning.
+defaults:
+  - model: zipsplat
+  - data: c3g_composed
+  - train: zipsplat
+  - _self_
+
+model:
+  name: networks.zipsplat_streaming
+  weights: pretrained_weight/zipsplat-da3g-252.tar   # ZipSplat (DA3 backbone, 252 px) to start from
+  backbone:
+    weights: null            # part of `weights`
+    use_checkpoint: true
+  use_checkpoint: true       # activation checkpointing (needed for 72-view training sequences)
+  return_attention: false
+  query_sample_ratio: [1.0, 1.0]
+  query_scale_with_views: 0.0
+  geoce_loss:
+    compile: false
+  gaussian_head:
+    lpips_weight: 0.05
+    lpips_compile: false
+  streaming:
+    # training chunks: a random chunk size in chunk_size_range (multiple of chunk_size_multiple) per sequence;
+    # inference uses 24-view chunks (--chunk-size 24 in the evaluation)
+    chunk_size: 6
+    chunk_size_range: [6, 24]
+    chunk_size_multiple: 2
+    bptt_chunks: 0           # 0: back-propagate through every chunk of the sequence
+    learnable_state:
+      enabled: false
+    # ---- 3D Gaussian spatial memory: query tokens only where the map is missing or wrong
+    novel_region:
+      mask_source: error     # novelty from the previous map's rendering error
+      error_threshold: 0.1   # mean abs RGB error above which a covered pixel counts as novel
+      learned_selection:
+        enabled: true
+        condition: continuous  # the selector sees the previous map's per-patch (1 - alpha) and RGB error
+        prior_scale: 10.0
+        adaptive_queries:
+          enabled: true
+          ratio: 0.8           # K = ratio * sum(score) weighted k-means query tokens per chunk (chunks 2..N)
+        guide_weight: 0.1      # BCE of the selection score toward the previous map's error
+        guide_target: error
+        guide_error_low: 0.03
+        guide_error_high: 0.1
+        outside_weight: 0.03   # penalty on new Gaussians over patches the map already covers
+        sparsity_weight: 0.0
+    # ---- token memory retrieval: tokens of earlier chunks seen by the current views, concatenated in the decoder
+    retrieved_memory:
+      enabled: true
+      mode: concat
+      max_tokens: 2048       # top-R retrieved memory tokens per chunk
+      hidden_dim: 1024
+
+data:
+  re10k_weight: 0.0          # DL3DV only
+  dl3dv_weight: 1.0
+  val_source_pattern: [dl3dv]  # validation on the first 50 DL3DV 11K scenes (held out from training)
+  dl3dv_train_with_11k: true # train on DL3DV 1K-11K minus the benchmark test scenes
+  batch_size: 1
+  train_batch_size: 1
+  val_batch_size: 1
+  num_workers: 2             # loader workers run the online DA3 depth (~5 GB GPU each)
+  eval_num_workers: 0
+  image_num_range: [12, 72]  # views per training sequence
+  val_image_num_range: [12, 24]
+  train_image_num_multiple: 2
+  random_reference_view: false
+  online_depth:
+    chunk_views: ${model.streaming.chunk_size}
+    chunk_size_range: ${model.streaming.chunk_size_range}
+    chunk_size_multiple: ${model.streaming.chunk_size_multiple}
+    group_by_chunk: true     # DA3 runs once per streaming chunk, like the model
+    backbone_dtype: bfloat16
+
+train:
+  mixed_precision: bfloat16
+  compile: null
+  lr: 0.00002
+  lr_scaling:
+    backbone: 0.1            # DA3 backbone at 0.1 x lr
+    streaming_: 1.0          # new streaming modules (selector, retrieval) at 1 x lr
+  num_steps: 450000          # the paper model is the step-94500 checkpoint
+  warmup_steps: 2000
+  eval_every_iter: 1000
+  eval_every_epoch: null
+  eval_max_scenes: 10
+  save_every_iter: 500
+  plot_every_iter: 1000
+  num_eval_plots: 10
+  writer: tensorboard        # or wandb
+  project_name: rememsplat
+  run_benchmarks: []
+  ddp_find_unused_parameters: false
