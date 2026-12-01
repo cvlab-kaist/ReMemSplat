@@ -56,8 +56,8 @@ section { padding:56px 0 8px; }
 .cap .meta { color:var(--faint); font-size:13px; }
 .cap .count { margin-left:auto; color:var(--faint); font-size:13px; font-variant-numeric:tabular-nums; }
 .tags { display:flex; gap:6px; flex-wrap:wrap; font-size:12.5px; font-variant-numeric:tabular-nums; }
-.tag { border-radius:6px; padding:2px 9px; background:var(--soft); color:var(--muted); }
-.tag.ours { background:var(--ours-soft); color:var(--ours); font-weight:600; }
+.tag { border-radius:6px; padding:3px 10px; background:var(--soft); color:var(--fg); font-size:13.5px; font-weight:600; border:1px solid var(--line); font-variant-numeric:tabular-nums; }
+.tag.ours { background:var(--ours-soft); color:var(--ours); font-weight:700; border-color:var(--ours); }
 .thumbs { display:flex; gap:10px; overflow-x:auto; padding:12px 2px 6px; scroll-snap-type:x proximity; }
 .thumb { flex:none; width:210px; border:2px solid transparent; border-radius:10px; overflow:hidden; cursor:pointer; background:var(--card);
          scroll-snap-align:start; padding:0; text-align:left; color:var(--fg); font:inherit; }
@@ -113,7 +113,7 @@ footer { color:var(--faint); font-size:13.5px; padding:40px 0 56px; border-top:1
 .figcap { color:var(--muted); font-size:14.5px; margin:10px 2px 0; }
 .mod { margin:34px 0 0; }
 .mod h3 { font-size:20px; margin:0 0 6px; display:flex; align-items:center; gap:10px; }
-.tag { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; border-radius:999px; padding:3px 10px; color:#fff; }
+.tag.sm, .tag.tr, .tag.rf { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; border-radius:999px; padding:3px 10px; color:#fff; }
 .tag.sm { background:#3b82c4; } .tag.tr { background:#7c5cd6; } .tag.rf { background:#d9480f; }
 .steps { display:grid; gap:10px; align-items:start; }
 .steps figure { margin:0; } .steps img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; border:1px solid var(--line); display:block; }
@@ -204,8 +204,26 @@ table.res b { font-weight:800; } table.res u { text-decoration-thickness:1.5px; 
 .tcap { font-weight:600; margin:22px 0 8px; }
 .tnote { color:var(--muted); font-size:13.5px; margin:-4px 0 18px; }
 table.res tr.grow td { background:var(--soft); color:var(--muted); font-size:12.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; padding-top:6px; padding-bottom:6px; border-top:1.5px solid var(--faint); }
+table.res thead tr + tr th { text-align:center; }
+table.res .gsub { display:block; font-weight:500; font-size:12.5px; color:var(--muted); }
+.sidenav { position:fixed; z-index:30; display:flex; gap:6px; opacity:0; pointer-events:none; transition:opacity .2s ease; }
+.sidenav.show { opacity:1; pointer-events:auto; }
+.sidenav a { text-decoration:none; color:var(--muted); font-size:13.5px; font-weight:500; padding:7px 14px; border-radius:999px; white-space:nowrap;
+  background:color-mix(in srgb, var(--card) 88%, transparent); border:1px solid var(--line); backdrop-filter:blur(8px); }
+.sidenav a:hover { color:var(--fg); border-color:var(--faint); }
+.sidenav a.on { color:#fff; background:var(--ours); border-color:var(--ours); }
+.sidenav a:focus-visible { outline:2px solid var(--ours); outline-offset:2px; }
+@media (min-width: 1600px) {
+  .sidenav { left:max(20px, env(safe-area-inset-left, 0px)); top:50%; transform:translateY(-50%); flex-direction:column; align-items:flex-start; } }
+@media (max-width: 1599px) {
+  .sidenav { left:0; right:0; top:0; padding:calc(8px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
+    overflow-x:auto; scrollbar-width:none; background:color-mix(in srgb, var(--bg) 90%, transparent); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); }
+  .sidenav::-webkit-scrollbar { display:none; }
+  section { scroll-margin-top:64px; } }
+@media (prefers-reduced-motion: reduce) { .sidenav { transition:none; } }
 </style>
 </head><body>
+<nav class="sidenav" aria-label="Sections"><a href="#talk">Video</a><a href="#growth">Streaming reconstruction results</a><a href="#clips">Comparisons</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#cl">Continual update</a></nav>
 <div class="hero"><div class="wrap">
   <div class="kicker">ReMemSplat</div>
   <h1>Feed-Forward Long Sequence Streaming 3D Gaussian Splatting<br>with Token Memory Retrieval</h1>
@@ -693,7 +711,7 @@ table.res tr.grow td { background:var(--soft); color:var(--muted); font-size:12.
   <div class="sec-head"><h2>Results</h2></div>
   <p class="tcap">TartanAir, by number of input views</p>
 <div class="tblwrap"><table class="res">
-<thead><tr><th rowspan="2" class="mcol">Method</th><th rowspan="2">Stream</th><th colspan="4" class="grp">128 views</th><th colspan="4" class="grp">256 views</th><th colspan="4" class="grp">512 views</th><th colspan="4" class="grp">all (~2.8K views)</th></tr>
+<thead><tr><th rowspan="2" class="mcol">Method</th><th rowspan="2">Stream</th><th colspan="4" class="grp">128<br><span class="gsub">views</span></th><th colspan="4" class="grp">256<br><span class="gsub">views</span></th><th colspan="4" class="grp">512<br><span class="gsub">views</span></th><th colspan="4" class="grp">all<br><span class="gsub">~2.8K views</span></th></tr>
 <tr><th class="gs">PSNR&uarr;</th><th class="">SSIM&uarr;</th><th class="">LPIPS&darr;</th><th class="">#G&darr;</th><th class="gs">PSNR&uarr;</th><th class="">SSIM&uarr;</th><th class="">LPIPS&darr;</th><th class="">#G&darr;</th><th class="gs">PSNR&uarr;</th><th class="">SSIM&uarr;</th><th class="">LPIPS&darr;</th><th class="">#G&darr;</th><th class="gs">PSNR&uarr;</th><th class="">SSIM&uarr;</th><th class="">LPIPS&darr;</th><th class="">#G&darr;</th></tr></thead>
 <tbody><tr class=""><td class="mcol">DepthSplat</td><td>&#10007;</td><td class="gs">18.80</td><td class="">0.570</td><td class="">0.419</td><td class="">14.7M</td><td class="gs oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="gs oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="gs oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td></tr>
 <tr class=""><td class="mcol">ZPressor</td><td>&#10007;</td><td class="gs">17.53</td><td class="">0.538</td><td class="">0.402</td><td class="">0.69M</td><td class="gs">14.61</td><td class="">0.426</td><td class="">0.494</td><td class="">0.69M</td><td class="gs">11.52</td><td class="">0.300</td><td class="">0.579</td><td class="">0.69M</td><td class="gs oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td></tr>
@@ -709,19 +727,19 @@ table.res tr.grow td { background:var(--soft); color:var(--muted); font-size:12.
 </tbody></table></div>
 <p class="tcap">Other datasets</p>
 <div class="tblwrap"><table class="res">
-<thead><tr><th rowspan="2" class="mcol">Method</th><th rowspan="2">Stream</th><th colspan="4" class="grp">DL3DV (128 views)</th><th colspan="4" class="grp">Oxford Spires (256 views)</th><th colspan="4" class="grp">TartanAir V2 (512 views)</th><th colspan="4" class="grp">ScanNet (~1.8K views)</th></tr>
+<thead><tr><th rowspan="2" class="mcol">Method</th><th rowspan="2">Stream</th><th colspan="4" class="grp">DL3DV<br><span class="gsub">128 views</span></th><th colspan="4" class="grp">Oxford Spires<br><span class="gsub">256 views</span></th><th colspan="4" class="grp">TartanAir V2<br><span class="gsub">512 views</span></th><th colspan="4" class="grp">ScanNet<br><span class="gsub">~1.8K views</span></th></tr>
 <tr><th class="gs">PSNR&uarr;</th><th class="">SSIM&uarr;</th><th class="">LPIPS&darr;</th><th class="">#G&darr;</th><th class="gs">PSNR&uarr;</th><th class="">SSIM&uarr;</th><th class="">LPIPS&darr;</th><th class="">#G&darr;</th><th class="gs">PSNR&uarr;</th><th class="">SSIM&uarr;</th><th class="">LPIPS&darr;</th><th class="">#G&darr;</th><th class="gs">PSNR&uarr;</th><th class="">SSIM&uarr;</th><th class="">LPIPS&darr;</th><th class="">#G&darr;</th></tr></thead>
 <tbody><tr class=""><td class="mcol">DepthSplat</td><td>&#10007;</td><td class="gs">15.98</td><td class="">0.461</td><td class="">0.489</td><td class="">14.7M</td><td class="gs oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="gs oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="gs oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td></tr>
 <tr class=""><td class="mcol">ZPressor</td><td>&#10007;</td><td class="gs">18.44</td><td class="">0.570</td><td class="">0.344</td><td class="">0.69M</td><td class="gs">10.30</td><td class="">0.183</td><td class="">0.634</td><td class="">0.69M</td><td class="gs">9.76</td><td class="">0.203</td><td class="">0.632</td><td class="">0.39M</td><td class="gs oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td></tr>
 <tr class=""><td class="mcol">YonoSplat</td><td>&#10007;</td><td class="gs">20.88</td><td class="">0.703</td><td class="">0.280</td><td class="">2.38M</td><td class="gs">12.04</td><td class="">0.520</td><td class="">0.682</td><td class="">2.08M</td><td class="gs">12.08</td><td class="">0.319</td><td class="">0.716</td><td class="">4.7M</td><td class="gs oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td></tr>
 <tr class=""><td class="mcol">C3G</td><td>&#10007;</td><td class="gs">15.14</td><td class="">0.402</td><td class="">0.629</td><td class="">2.04K</td><td class="gs">13.57</td><td class="">0.511</td><td class="">0.687</td><td class="">2.04K</td><td class="gs">13.06</td><td class="">0.339</td><td class="">0.715</td><td class="">2.04K</td><td class="gs oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td></tr>
 <tr class=""><td class="mcol">TokenGS</td><td>&#10007;</td><td class="gs">20.40</td><td class="">0.649</td><td class="">0.410</td><td class="">0.26M</td><td class="gs">17.41</td><td class="">0.598</td><td class="">0.588</td><td class="">0.26M</td><td class="gs">17.05</td><td class=""><u>0.487</u></td><td class="">0.583</td><td class="">0.26M</td><td class="gs oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td></tr>
-<tr class=""><td class="mcol">ZipSplat</td><td>&#10007;</td><td class="gs">23.55</td><td class="">0.760</td><td class="">0.169</td><td class="">1.13M</td><td class="gs"><u>18.43</u></td><td class="">0.580</td><td class=""><u>0.395</u></td><td class="">2.65M</td><td class="gs"><u>17.15</u></td><td class="">0.450</td><td class=""><u>0.429</u></td><td class="">5.31M</td><td class="gs oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td></tr>
+<tr class=""><td class="mcol">ZipSplat</td><td>&#10007;</td><td class="gs">23.55</td><td class="">0.760</td><td class=""><u>0.169</u></td><td class="">1.13M</td><td class="gs"><u>18.43</u></td><td class="">0.580</td><td class=""><u>0.395</u></td><td class="">2.65M</td><td class="gs"><u>17.15</u></td><td class="">0.450</td><td class=""><u>0.429</u></td><td class="">5.31M</td><td class="gs oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td></tr>
 <tr class="sep"><td class="mcol">OF3GS</td><td>&#10003;</td><td class="gs">15.91</td><td class="">0.436</td><td class="">0.562</td><td class="">7.19M</td><td class="gs">12.80</td><td class="">0.520</td><td class="">0.626</td><td class="">12.9M</td><td class="gs">12.61</td><td class="">0.316</td><td class="">0.666</td><td class="">29.3M</td><td class="gs oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td></tr>
 <tr class=""><td class="mcol">S2Tok</td><td>&#10003;</td><td class="gs">17.89</td><td class="">0.479</td><td class="">0.483</td><td class="">0.06M</td><td class="gs">15.15</td><td class="">0.496</td><td class="">0.620</td><td class="">0.08M</td><td class="gs">12.82</td><td class="">0.304</td><td class="">0.648</td><td class="">0.12M</td><td class="gs">15.95</td><td class="">0.592</td><td class="">0.589</td><td class="">0.12M</td></tr>
 <tr class=""><td class="mcol">ReCoSplat</td><td>&#10003;</td><td class="gs"><u>24.00</u></td><td class=""><u>0.819</u></td><td class=""><b>0.168</b></td><td class="">6.42M</td><td class="gs">15.58</td><td class="">0.504</td><td class="">0.523</td><td class="">12.85M</td><td class="gs">14.97</td><td class="">0.321</td><td class="">0.591</td><td class="">25.69M</td><td class="gs"><u>17.65</u></td><td class=""><u>0.661</u></td><td class=""><u>0.473</u></td><td class="">46.44M</td></tr>
 <tr class=""><td class="mcol">tttLRM</td><td>&#10003;</td><td class="gs">21.96</td><td class="">0.674</td><td class="">0.308</td><td class="">11.2M</td><td class="gs">16.14</td><td class=""><u>0.604</u></td><td class="">0.507</td><td class="">22.5M</td><td class="gs">13.31</td><td class="">0.348</td><td class="">0.632</td><td class="">45.0M</td><td class="gs oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td><td class="oom">OOM</td></tr>
-<tr class="ours"><td class="mcol">ReMemSplat (Ours)</td><td>&#10003;</td><td class="gs"><b>25.37</b></td><td class=""><b>0.832</b></td><td class=""><u>0.168</u></td><td class="">0.79M</td><td class="gs"><b>22.70</b></td><td class=""><b>0.728</b></td><td class=""><b>0.303</b></td><td class="">1.77M</td><td class="gs"><b>22.45</b></td><td class=""><b>0.628</b></td><td class=""><b>0.359</b></td><td class="">2.08M</td><td class="gs"><b>21.84</b></td><td class=""><b>0.813</b></td><td class=""><b>0.346</b></td><td class="">4.46M</td></tr>
+<tr class="ours"><td class="mcol">ReMemSplat (Ours)</td><td>&#10003;</td><td class="gs"><b>25.37</b></td><td class=""><b>0.832</b></td><td class=""><b>0.168</b></td><td class="">0.79M</td><td class="gs"><b>22.70</b></td><td class=""><b>0.728</b></td><td class=""><b>0.303</b></td><td class="">1.77M</td><td class="gs"><b>22.45</b></td><td class=""><b>0.628</b></td><td class=""><b>0.359</b></td><td class="">2.08M</td><td class="gs"><b>21.84</b></td><td class=""><b>0.813</b></td><td class=""><b>0.346</b></td><td class="">4.46M</td></tr>
 </tbody></table></div>
 <p class="tnote"><b>Bold</b>: best, <u>underline</u>: second best. #G: number of Gaussians. OOM: out of memory on an 80&nbsp;GB H100.</p>
 </section>
@@ -926,6 +944,15 @@ show(0);
 const io=new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!seen){seen=true;V[cur].start();}
  else if(!vis&&V[cur])V[cur].stop();}),{threshold:.15});io.observe(G);
 })();
+</script>
+
+<script>
+(()=>{const nav=document.querySelector('.sidenav');if(!nav)return;const hero=document.querySelector('.hero');
+const links=[...nav.querySelectorAll('a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+new IntersectionObserver(es=>es.forEach(e=>nav.classList.toggle('show',!e.isIntersecting)),{threshold:0}).observe(hero);
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
+ const on=nav.querySelector('a.on');if(on&&nav.scrollWidth>nav.clientWidth)on.scrollIntoView({block:'nearest',inline:'center'});}});},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(x=>io.observe(x));})();
 </script>
 
 </body></html>
