@@ -221,14 +221,21 @@ table.res .gsub { display:block; font-weight:500; font-size:12.5px; color:var(--
   .sidenav::-webkit-scrollbar { display:none; }
   section { scroll-margin-top:64px; } }
 @media (prefers-reduced-motion: reduce) { .sidenav { transition:none; } }
+.authors { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 18px; max-width:900px; margin:6px auto 8px; font-size:17px; font-weight:500; }
+.authors .au { white-space:nowrap; }
+.authors sup, .affil sup, .contrib sup { font-size:.7em; color:var(--muted); margin-left:1px; }
+.affil { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 18px; color:var(--muted); font-size:15px; }
+.contrib { color:var(--faint); font-size:13.5px; margin-top:4px; }
 </style>
 </head><body>
 <nav class="sidenav" aria-label="Sections"><a href="#talk">Video</a><a href="#growth">Streaming reconstruction results</a><a href="#clips">Comparisons</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#cl">Continual update</a></nav>
 <div class="hero"><div class="wrap">
   <div class="kicker">ReMemSplat</div>
   <h1>Feed-Forward Long Sequence Streaming 3D Gaussian Splatting<br>with Token Memory Retrieval</h1>
-  <p>Anonymous authors</p>
-  <div class="links"><a href="">Paper</a><a href="">Code</a><a href="#talk">Video</a></div>
+  <div class="authors"><span class="au">Honggyu An<sup>1*</sup></span><span class="au">Mungyeom Kim<sup>1*</sup></span><span class="au">Minkyeong Jeon<sup>1</sup></span><span class="au">Jisang Han<sup>1</sup></span><span class="au">Jaewoo Jung<sup>1</sup></span><span class="au">Sunghwan Hong<sup>2</sup></span><span class="au">Takuya Narihira<sup>3</sup></span><span class="au">Kazumi Fukuda<sup>3</sup></span><span class="au">Donghwan Shin<sup>1</sup></span><span class="au">Yuki Mitsfuji<sup>3&dagger;</sup></span><span class="au">Seungryong Kim<sup>1&dagger;</sup></span></div>
+  <div class="affil"><span><sup>1</sup>KAIST AI</span><span><sup>2</sup>ETH AI Center, ETH Z&uuml;rich</span><span><sup>3</sup>Sony Group Corporation</span></div>
+  <div class="contrib"><sup>*</sup>Co-first authors &nbsp; <sup>&dagger;</sup>Co-advising authors</div>
+  <div class="links"><a href="">Paper</a><a href="https://github.com/cvlab-kaist/ReMemSplat">Code</a><a href="#talk">Video</a></div>
   <nav class="toc"><a href="#talk">Video</a><a href="#growth">Streaming reconstruction results</a><a href="#clips">Comparisons</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#cl">Continual update</a></nav>
 </div></div>
 
@@ -774,7 +781,7 @@ table.res .gsub { display:block; font-weight:500; font-size:12.5px; color:var(--
   <div class="sec-head"><h2>BibTeX</h2></div>
   <pre class="bib">@article{rememsplat2026,
   title  = {ReMemSplat: Feed-Forward Long-Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval},
-  author = {Anonymous},
+  author = {An, Honggyu and Kim, Mungyeom and Jeon, Minkyeong and Han, Jisang and Jung, Jaewoo and Hong, Sunghwan and Narihira, Takuya and Fukuda, Kazumi and Shin, Donghwan and Mitsfuji, Yuki and Kim, Seungryong},
   year   = {2026}
 }</pre>
 </section>
