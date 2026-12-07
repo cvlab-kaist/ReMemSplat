@@ -33,7 +33,7 @@
 </p>
 
 <p align="center">
-  <a href="">
+  <a href="https://cvlab-kaist.github.io/ReMemSplat">
     <img src="assets/teaser.png" alt="ReMemSplat reconstruction of a harbor town from 2,825 frames" width="100%">
   </a>
 </p>
