@@ -1,17 +1,17 @@
 <p align="center">
   <h1 align="center">ReMemSplat: Feed-Forward Long-Sequence Streaming <br> 3D Gaussian Splatting with Token Memory Retrieval</h1>
   <p align="center">
-    Honggyu An<sup>1*</sup>
+    <a href="https://hg010303.github.io/">Honggyu An</a><sup>1*</sup>
     ·
     Mungyeom Kim<sup>1*</sup>
     ·
-    Minkyeong Jeon<sup>1</sup>
+    <a href="https://sites.google.com/view/minjeon/home">Minkyeong Jeon</a><sup>1</sup>
     ·
-    Jisang Han<sup>1</sup>
+    <a href="https://onground.github.io/">Jisang Han</a><sup>1</sup>
     ·
-    Jaewoo Jung<sup>1</sup>
+    <a href="https://crepejung00.github.io/">Jaewoo Jung</a><sup>1</sup>
     ·
-    Sunghwan Hong<sup>2</sup>
+    <a href="https://sunghwanhong.github.io/">Sunghwan Hong</a><sup>2</sup>
     ·
     Takuya Narihira<sup>3</sup>
     ·
@@ -19,16 +19,16 @@
     ·
     Donghwan Shin<sup>1</sup>
     ·
-    Yuki Mitsufuji<sup>3†</sup>
+    <a href="https://www.yukimitsufuji.com/">Yuki Mitsufuji</a><sup>3†</sup>
     ·
-    Seungryong Kim<sup>1†</sup>
+    <a href="https://cvlab.kaist.ac.kr/members/faculty">Seungryong Kim</a><sup>1†</sup>
   </p>
   <h4 align="center"><sup>1</sup>KAIST AI, <sup>2</sup>ETH AI Center, ETH Zurich, <sup>3</sup>Sony Group Corporation</h4>
 
   <p align='center'><sup>*</sup>Co-first author, †Co-corresponding author</p>
 
   <!-- <h3 align="center">arXiv 2026</h3> -->
-  <h3 align="center"><a href="">Paper</a> | <a href="https://cvlab-kaist.github.io/ReMemSplat">Project Page</a></h3>
+  <h3 align="center"><a href="https://arxiv.org/abs/2612.17335">Paper</a> | <a href="https://cvlab-kaist.github.io/ReMemSplat">Project Page</a></h3>
   <div align="center"></div>
 </p>
 
@@ -136,6 +136,7 @@ Use `--conf rememsplat_noref` to evaluate the generator alone. Per-sequence resu
 @article{rememsplat2026,
   title={ReMemSplat: Feed-Forward Long-Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval},
   author={An, Honggyu and Kim, Mungyeom and Jeon, Minkyeong and Han, Jisang and Jung, Jaewoo and Hong, Sunghwan and Narihira, Takuya and Fukuda, Kazumi and Shin, Donghwan and Mitsufuji, Yuki and Kim, Seungryong},
+  journal={arXiv preprint arXiv:2612.17335},
   year={2026}
 }
 ```
