@@ -893,7 +893,7 @@ function Viewer(p){
   wedge=document.createElementNS(NS,'path');wedge.setAttribute('fill','#d9480f');wedge.setAttribute('stroke','#fff');wedge.setAttribute('stroke-width',2*sc);
   dot=document.createElementNS(NS,'circle');dot.setAttribute('r',9*sc);dot.setAttribute('fill','#d9480f');dot.setAttribute('stroke','#fff');dot.setAttribute('stroke-width',3*sc);
   svg.append(trail,wedge,dot);}
- const v=q('video'),cv=q('canvas'),x=cv&&cv.getContext('2d');
+ const v=q('.cmp video'),cv=q('canvas'),x=cv&&cv.getContext('2d');
  let mode='build',k=0,timer=null,raf=null,div=.5,drag=false,seeking=false,auto=true;
  function setChunk(i){k=Math.max(0,Math.min(N-1,i));sl.value=k;show(k);const c=C[k];
   q('.ckn').textContent=k+1;q('.bar i').style.width=(100*(k+1)/N)+'%';
