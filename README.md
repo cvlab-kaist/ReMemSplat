@@ -44,7 +44,7 @@
 - [x] Training code for the generator (and joint fine-tuning with the refiner). <br>
 - [x] Inference on your own posed sequences. <br>
 - [x] Long-sequence evaluation on TartanAir, TartanAir V2, Oxford Spires, ScanNet and CL-Splats. <br>
-- [ ] Pretrained weights. <br>
+- [x] Pretrained weights. <br>
 - [ ] DL3DV evaluation code.
 
 ## Installation
@@ -84,11 +84,17 @@ export DL3DV_ROOT=/path/to/dl3dv
 For evaluation, we use [TartanAir](https://github.com/castacks/tartanair_tools), [TartanAir V2](https://github.com/castacks/tartanairpy), [Oxford Spires](https://dynamic.robots.ox.ac.uk/datasets/oxford-spires/), [ScanNet](http://www.scan-net.org/) and [CL-Splats](https://huggingface.co/datasets/ackermannj/cl-splats-dataset), by default under `data/`. The expected layouts, the download and preprocessing steps (`scripts/prepare_scannet.py`, `scripts/download_cl_splats.py`) and the benchmark protocols are in [EVALUATION.md](EVALUATION.md).
 
 ## Pretrained Weights
-Our pretrained checkpoints will be available on [Hugging Face](). Save them in `pretrained_weight/`.
+Our pretrained checkpoints are available on [Hugging Face](https://huggingface.co/honggyuAn/ReMemSplat). Download them into `pretrained_weight/`, where the scripts look for them by default:
+
+```bash
+hf download honggyuAn/ReMemSplat --local-dir pretrained_weight
+```
 
 * `rememsplat_generator.tar`: the generator (streaming ZipSplat with the 3D Gaussian spatial memory and the token memory retrieval, including the DA3-Giant backbone).
 
 * `rememsplat_refiner.pt`: the streaming token refiner.
+
+The checkpoints contain the Depth Anything 3 Giant weights and are released under CC BY-NC 4.0 (non-commercial use only).
 
 * `zipsplat-da3g-252.tar`: [ZipSplat](https://github.com/cvg/ZipSplat) (DA3-Giant, 252 px), only needed to start training.
 
